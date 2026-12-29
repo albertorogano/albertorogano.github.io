@@ -100,9 +100,3 @@ experience: [
       },
     ],
   },
-```[cite: 11, 12, 53, 54]
-
-*(Nota: se vuoi, in fondo al file sotto `gatsby-plugin-manifest` cambia `name: 'devfolio'` e `short_name: 'devfolio'` in `'Alberto Rogano'`. Quando salvi con **Commit changes**, ricordati di passare in **Settings → Pages** e impostare **GitHub Actions** come sorgente con il file `.github/workflows/deploy.yml` che ti ho girato prima!)*
-
-Se ti fa piacere aggiungere anche le esperienze nel motorsport (ACI Sport F2/F3/F4) o nella musica (Trident Music / RapAdvisor)[cite: 53, 54], dimmelo e te le inserisco in un attimo, altrimenti lasciamo il profilo super focalizzato sul lato accademico/ricerca.
-
