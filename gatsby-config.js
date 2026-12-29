@@ -1,200 +1,108 @@
 module.exports = {
   siteMetadata: {
-    // Site URL for when it goes live
-    siteUrl: `https://monumental-chimera-b1ace3.netlify.app/`,
-    // Your Name
-    name: 'Ryan Fitzgerald',
-    // Main Site Title
-    title: `Ryan Fitzgerald | Full-Stack Developer`,
-    // Description that goes under your name in main bio
-    description: `Lorem ipsum dolor sit amet consectetur adipisicing elit, ipsum.`,
-    // Optional: Twitter account handle
-    author: `@rfitzio`,
-    // Optional: Github account URL
-    github: `https://github.com/RyanFitzgerald`,
-    // Optional: LinkedIn account URL
-    linkedin: `https://github.com/RyanFitzgerald/devfolio`,
-    // Content of the About Me section
-    about: `Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus perferendis porro cumque ea error ab voluptatem. Temporibus adipisci exercitationem similique itaque quibusdam laudantium, qui molestiae quas, aut amet animi id.`,
-    // Optional: List your projects, they must have `name` and `description`. `link` is optional.
+    // URL pubblico del tuo sito
+    siteUrl: `https://albertorogano.github.io/`,
+    // Il tuo nome
+    name: 'Alberto Rogano',
+    // Titolo della scheda del browser
+    title: `Alberto Rogano | PhD Candidate in Applied Mathematics`,
+    // Breve descrizione sotto il nome
+    description: `PhD Candidate at Institut Polytechnique de Paris (École Polytechnique) & Researcher at ONERA / CNAM`,
+    // Opzionale: handle Twitter/X (lascia vuoto se non lo usi)
+    author: ``,
+    // Link al tuo profilo GitHub aggiornato
+    github: `https://github.com/albertorogano`,
+    // Inserisci il tuo link LinkedIn (o lascialo vuoto '')
+    linkedin: ``,
+    // Sezione "About Me"
+    about: `I am a Mathematical Engineer (MSc cum laude, Politecnico di Milano; MSc in HPC, Sorbonne Université) and currently a PhD candidate in Applied Mathematics in Fluid Mechanics at Institut Polytechnique de Paris (École Polytechnique). I conduct my research jointly at ONERA (The French Aerospace Lab, DAAA department) and Le Cnam in Paris. My research focuses on Reduced-Order Models (ROMs) and their applications in aerospace and fluid dynamics—specifically on Model Predictive Control based on domain-decomposed ROMs with adaptive hyper-reduction (approximate-then-project methods), coupled with data assimilation techniques for full-state reconstruction from sparse sensors. Previously, I worked on Machine Learning strategies to accelerate Krylov iterative solvers for CFD simulations.`,
+    // Progetti e lavori di ricerca principali
     projects: [
       {
-        name: 'Devfolio',
+        name: 'Adaptive Empirical Quadrature for Projection-Based ROMs',
         description:
-          'A zero-config and blazing fast personal site + blog built with GatsbyJs and TailwindCSS',
-        link: 'https://github.com/RyanFitzgerald/devfolio',
+          'Developed an adaptive hyper-reduction strategy using clustered Non-Negative Least Squares (NNLS) over a sliding window of snapshots, achieving speed-ups of 34.7x (circular cylinder, Re=100) and 60.1x (fluidic pinball, Re=110) in quadrature updates compared to cold-start solvers.',
+        link: 'https://github.com/albertorogano',
       },
       {
-        name: 'ExtensionKit',
+        name: 'Full-State Reconstruction & Data Assimilation via UKF',
         description:
-          'Kit to jump-start your Chrome extension projects with a variety of battle-tested starter templates',
-        link: 'https://extensionkit.io/?ref=devfolio',
+          'Proposed an online pipeline coupling an Unscented Kalman Filter (UKF) with adaptive HR-ROMs to reconstruct the full flow state from sparse sensor measurements and jointly update the reduced basis and empirical quadrature (4th ERCOFTAC Workshop on ML for Fluid Dynamics, 2027).',
+        link: 'https://www.ercoftac.org/ml4fluids/',
       },
       {
-        name: 'Another Cool Project',
+        name: 'Machine Learning for Krylov Solvers in CFD',
         description:
-          'Lorem ipsum dolor sit amet consectetur adipisicing elit ducimus perferendis',
-        link: 'https://github.com/RyanFitzgerald/devfolio',
+          'Optimized a Deep Learning prototype at ONERA to define optimal initial guesses for the GMRES iterative solver and evaluate computational gains in CFD test cases.',
+        link: 'https://github.com/albertorogano/Thesis_MLGMRES_CFD',
+      },
+      {
+        name: 'Neumann-to-Dirichlet FEM C++ Library',
+        description:
+          'Developed a C++ library for Finite Element Methods during my MSc in Mathematical Modelling (HPC) at Sorbonne Université.',
+        link: 'https://github.com/albertorogano',
       },
     ],
-    // Optional: List your experience, they must have `name` and `description`. `link` is optional.
-    experience: [
+    // Esperienze lavorative e percorsi accademici
+experience: [
       {
-        name: 'Acme Corp',
-        description: 'Full-Stack Developer, February 2020 - Present',
-        link: 'https://github.com/RyanFitzgerald/devfolio',
+        name: 'ONERA / Le Cnam - Institut Polytechnique de Paris (École Polytechnique)',
+        description:
+          'PhD Candidate & Researcher in Applied Mathematics in Fluid Mechanics (DAAA Department), 2025 - Present. Topic: Model Predictive Control based on domain-decomposed ROMs with adaptive hyper-reduction.',
+        link: 'https://www.onera.fr/',
       },
       {
-        name: 'Globex Corp',
-        description: 'Full-Stack Developer, December 2017 - February 2020',
-        link: 'https://github.com/RyanFitzgerald/devfolio',
+        name: 'ACI Sport (Formula 2, Formula 3, Italian Formula 4)',
+        description:
+          'Technical Verifier at Monza and Misano Adriatico circuits, 2025. Technical inspections on grid tires, driver gear/safety compliance, car safety, chassis dimensions, brakes, and shock absorbers.',
+        link: 'https://www.acisport.it/',
       },
       {
-        name: 'Hooli',
-        description: 'Full-Stack Developer, May 2015 - December 2017',
-        link: 'https://github.com/RyanFitzgerald/devfolio',
+        name: 'ONERA (The French Aerospace Lab)',
+        description:
+          'Researcher in Numerical Methods for Fluid Dynamics (DAAA Department), 2024. Machine learning strategies to enhance Krylov iterative solvers for CFD simulations.',
+        link: 'https://www.onera.fr/',
+      },
+      {
+        name: 'PyGirls / Boston Consulting Group (BCG)',
+        description:
+          'Volunteer Python Teacher, 2026. Taught Python to girls aged 12 to 17 to promote women in STEM.',
+        link: '',
+      },
+      {
+        name: 'Politecnico di Milano',
+        description:
+          'MSc in Mathematical Engineering (110/110 cum laude, 2022 - 2025) & BSc in Mathematical Engineering (2019 - 2022).',
+        link: 'https://www.polimi.it/',
+      },
+      {
+        name: 'Sorbonne Université',
+        description:
+          'MSc in Mathématiques de la Modélisation - Major in High Performance Computing, 2023 - 2024.',
+        link: 'https://www.sorbonne-universite.fr/',
       },
     ],
-    // Optional: List your skills, they must have `name` and `description`.
+    // Interessi di ricerca e competenze tecniche
     skills: [
       {
-        name: 'Languages & Frameworks',
+        name: 'Research Interests',
         description:
-          'JavaScript (ES6+), Golang, Node.js, Express.js, React, Ruby on Rails, PHP',
+          'Reduced-Order Models (ROMs), Adaptive Hyper-Reduction, Data Assimilation, Machine Learning, AI for Physics, Numerical Simulations, HPC, CFD',
       },
       {
-        name: 'Databases',
-        description: 'MongoDB, PostreSQL, MySQL',
+        name: 'Programming & Frameworks',
+        description:
+          'Python, C, C++, MATLAB, PyTorch, TensorFlow, MPI, CUDA, R, SQL, LaTeX, FreeFEM++, Phoenics, Git',
       },
       {
-        name: 'Other',
-        description:
-          'Docker, Amazon Web Services (AWS), CI / CD, Microservices, API design, Agile / Scrum',
+        name: 'Languages',
+        description: 'Italian (Native / C2), English (C1), French (C1)',
       },
     ],
   },
-  plugins: [
-    `gatsby-plugin-react-helmet`,
-    `gatsby-plugin-image`,
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        name: `images`,
-        path: `${__dirname}/src/images`,
-      },
-    },
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        path: `${__dirname}/content/blog`,
-        name: `blog`,
-      },
-    },
-    {
-      resolve: `gatsby-transformer-remark`,
-      options: {
-        plugins: [
-          {
-            resolve: `gatsby-remark-images`,
-            options: {
-              maxWidth: 590,
-              wrapperStyle: `margin: 0 0 30px;`,
-            },
-          },
-          {
-            resolve: `gatsby-remark-responsive-iframe`,
-            options: {
-              wrapperStyle: `margin-bottom: 1.0725rem`,
-            },
-          },
-          `gatsby-remark-prismjs`,
-          `gatsby-remark-copy-linked-files`,
-          `gatsby-remark-smartypants`,
-        ],
-      },
-    },
-    {
-      resolve: `gatsby-plugin-sharp`,
-      options: {
-        defaults: {
-          formats: [`auto`, `webp`],
-          placeholder: `dominantColor`,
-          quality: 80,
-        },
-      },
-    },
-    `gatsby-transformer-sharp`,
-    `gatsby-plugin-postcss`,
-    {
-      resolve: `gatsby-plugin-feed`,
-      options: {
-        query: `
-          {
-            site {
-              siteMetadata {
-                title
-                description
-                siteUrl
-                site_url: siteUrl
-              }
-            }
-          }
-        `,
-        feeds: [
-          {
-            serialize: ({ query: { site, allMarkdownRemark } }) => {
-              return allMarkdownRemark.edges.map((edge) => {
-                return Object.assign({}, edge.node.frontmatter, {
-                  description: edge.node.excerpt,
-                  date: edge.node.frontmatter.date,
-                  url: site.siteMetadata.siteUrl + edge.node.fields.slug,
-                  guid: site.siteMetadata.siteUrl + edge.node.fields.slug,
-                  custom_elements: [{ 'content:encoded': edge.node.html }],
-                });
-              });
-            },
-            query: `
-              {
-                allMarkdownRemark(
-                  sort: { frontmatter: { date: DESC } }
-                ) {
-                  edges {
-                    node {
-                      excerpt
-                      html
-                      fields { slug }
-                      frontmatter {
-                        title
-                        date
-                      }
-                    }
-                  }
-                }
-              }
-            `,
-            output: '/rss.xml',
-            title: "Your Site's RSS Feed",
-          },
-        ],
-      },
-    },
-    {
-      resolve: `gatsby-plugin-google-analytics`,
-      options: {
-        trackingId: `ADD YOUR TRACKING ID HERE`, // Optional Google Analytics
-      },
-    },
-    {
-      resolve: `gatsby-plugin-manifest`,
-      options: {
-        name: `devfolio`,
-        short_name: `devfolio`,
-        start_url: `/`,
-        background_color: `#663399`,
-        theme_color: `#663399`, // This color appears on mobile
-        display: `minimal-ui`,
-        icon: `src/images/icon.png`,
-      },
-    },
-  ],
-};
+```[cite: 11, 12, 53, 54]
+
+*(Nota: se vuoi, in fondo al file sotto `gatsby-plugin-manifest` cambia `name: 'devfolio'` e `short_name: 'devfolio'` in `'Alberto Rogano'`. Quando salvi con **Commit changes**, ricordati di passare in **Settings → Pages** e impostare **GitHub Actions** come sorgente con il file `.github/workflows/deploy.yml` che ti ho girato prima!)*
+
+Se ti fa piacere aggiungere anche le esperienze nel motorsport (ACI Sport F2/F3/F4) o nella musica (Trident Music / RapAdvisor)[cite: 53, 54], dimmelo e te le inserisco in un attimo, altrimenti lasciamo il profilo super focalizzato sul lato accademico/ricerca.
+
