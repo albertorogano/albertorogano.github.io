@@ -1,22 +1,13 @@
 module.exports = {
   siteMetadata: {
-    // URL pubblico del tuo sito
     siteUrl: `https://albertorogano.github.io/`,
-    // Il tuo nome
     name: 'Alberto Rogano',
-    // Titolo della scheda del browser
     title: `Alberto Rogano | PhD Candidate in Applied Mathematics`,
-    // Breve descrizione sotto il nome
     description: `PhD Candidate at Institut Polytechnique de Paris (École Polytechnique) & Researcher at ONERA / CNAM`,
-    // Opzionale: handle Twitter/X (lascia vuoto se non lo usi)
     author: ``,
-    // Link al tuo profilo GitHub aggiornato
     github: `https://github.com/albertorogano`,
-    // Inserisci il tuo link LinkedIn (o lascialo vuoto '')
     linkedin: ``,
-    // Sezione "About Me"
     about: `I am a Mathematical Engineer (MSc cum laude, Politecnico di Milano; MSc in HPC, Sorbonne Université) and currently a PhD candidate in Applied Mathematics in Fluid Mechanics at Institut Polytechnique de Paris (École Polytechnique). I conduct my research jointly at ONERA (The French Aerospace Lab, DAAA department) and Le Cnam in Paris. My research focuses on Reduced-Order Models (ROMs) and their applications in aerospace and fluid dynamics—specifically on Model Predictive Control based on domain-decomposed ROMs with adaptive hyper-reduction (approximate-then-project methods), coupled with data assimilation techniques for full-state reconstruction from sparse sensors. Previously, I worked on Machine Learning strategies to accelerate Krylov iterative solvers for CFD simulations.`,
-    // Progetti e lavori di ricerca principali
     projects: [
       {
         name: 'Adaptive Empirical Quadrature for Projection-Based ROMs',
@@ -43,8 +34,7 @@ module.exports = {
         link: 'https://github.com/albertorogano',
       },
     ],
-    // Esperienze lavorative e percorsi accademici
-experience: [
+    experience: [
       {
         name: 'ONERA / Le Cnam - Institut Polytechnique de Paris (École Polytechnique)',
         description:
@@ -82,7 +72,6 @@ experience: [
         link: 'https://www.sorbonne-universite.fr/',
       },
     ],
-    // Interessi di ricerca e competenze tecniche
     skills: [
       {
         name: 'Research Interests',
@@ -100,3 +89,128 @@ experience: [
       },
     ],
   },
+  plugins: [
+    `gatsby-plugin-react-helmet`,
+    `gatsby-plugin-image`,
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        name: `images`,
+        path: `${__dirname}/src/images`,
+      },
+    },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        path: `${__dirname}/content/blog`,
+        name: `blog`,
+      },
+    },
+    {
+      resolve: `gatsby-transformer-remark`,
+      options: {
+        plugins: [
+          {
+            resolve: `gatsby-remark-images`,
+            options: {
+              maxWidth: 590,
+              wrapperStyle: `margin: 0 0 30px;`,
+            },
+          },
+          {
+            resolve: `gatsby-remark-responsive-iframe`,
+            options: {
+              wrapperStyle: `margin-bottom: 1.0725rem`,
+            },
+          },
+          `gatsby-remark-prismjs`,
+          `gatsby-remark-copy-linked-files`,
+          `gatsby-remark-smartypants`,
+        ],
+      },
+    },
+    {
+      resolve: `gatsby-plugin-sharp`,
+      options: {
+        defaults: {
+          formats: [`auto`, `webp`],
+          placeholder: `dominantColor`,
+          quality: 80,
+        },
+      },
+    },
+    `gatsby-transformer-sharp`,
+    `gatsby-plugin-postcss`,
+    {
+      resolve: `gatsby-plugin-feed`,
+      options: {
+        query: `
+          {
+            site {
+              siteMetadata {
+                title
+                description
+                siteUrl
+                site_url: siteUrl
+              }
+            }
+          }
+        `,
+        feeds: [
+          {
+            serialize: ({ query: { site, allMarkdownRemark } }) => {
+              return allMarkdownRemark.edges.map((edge) => {
+                return Object.assign({}, edge.node.frontmatter, {
+                  description: edge.node.excerpt,
+                  date: edge.node.frontmatter.date,
+                  url: site.siteMetadata.siteUrl + edge.node.fields.slug,
+                  guid: site.siteMetadata.siteUrl + edge.node.fields.slug,
+                  custom_elements: [{ 'content:encoded': edge.node.html }],
+                });
+              });
+            },
+            query: `
+              {
+                allMarkdownRemark(
+                  sort: { frontmatter: { date: DESC } }
+                ) {
+                  edges {
+                    node {
+                      excerpt
+                      html
+                      fields { slug }
+                      frontmatter {
+                        title
+                        date
+                      }
+                    }
+                  }
+                }
+              }
+            `,
+            output: '/rss.xml',
+            title: "Alberto Rogano's RSS Feed",
+          },
+        ],
+      },
+    },
+    {
+      resolve: `gatsby-plugin-google-analytics`,
+      options: {
+        trackingId: `ADD YOUR TRACKING ID HERE`,
+      },
+    },
+    {
+      resolve: `gatsby-plugin-manifest`,
+      options: {
+        name: `Alberto Rogano`,
+        short_name: `Alberto Rogano`,
+        start_url: `/`,
+        background_color: `#663399`,
+        theme_color: `#663399`,
+        display: `minimal-ui`,
+        icon: `src/images/icon.png`,
+      },
+    },
+  ],
+};
